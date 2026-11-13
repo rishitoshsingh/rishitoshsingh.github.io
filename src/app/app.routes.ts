@@ -3,6 +3,11 @@ import { PortfolioHomeComponent } from './portfolio-home.component';
 import { TauEmotionComponent } from './tau-emotion.component';
 
 export const routes: Routes = [
-  { path: '', component: PortfolioHomeComponent },
-  { path: 'tau-emotion', component: TauEmotionComponent }
+  { path: '', component: PortfolioHomeComponent, title: 'Rishitosh Kumar Singh · ML engineer' },
+  {
+    path: 'tau-emotion',
+    component: TauEmotionComponent,
+    title: 'τ-Emotion-Bench case study · Rishitosh Kumar Singh'
+  },
+  { path: '**', redirectTo: '' }
 ];

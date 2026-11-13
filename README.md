@@ -1,59 +1,29 @@
-# Portfolio
+# rishitoshsingh.is-a.dev
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+Personal portfolio, built with Angular 21 and prerendered to static HTML for GitHub Pages.
 
-## Development server
+- `ang` holds the source; `gh-pages` holds the deployed build (`npm run deploy`).
+- `master` is an older static page and is not deployed.
 
-To start a local development server, run:
+## Pages
 
-```bash
-ng serve
-```
+- `/` — home: career timeline, experience, projects, publications, skills.
+- `/tau-emotion` — τ-Emotion-Bench case study. Figures come from the paper and
+  [the project site](https://tau-emotion-bench.github.io/).
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Live blocks
 
-## Code scaffolding
+- **τ-Emotion-Bench leaderboard** — `src/app/data/leaderboard.ts` is a snapshot of the project
+  site's `static/js/leaderboard-data.js`. Update it when the leaderboard changes.
+- **SunTransit** — polls `https://suntransit.live/api` (positions every 20 s while on screen,
+  plus hourly and daily delay averages). Shows a notice if the API is unreachable.
+- **Richie** — embeds `https://richie.streamlit.app/?embed=true` on click.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Commands
 
 ```bash
-ng build
+npm start        # dev server at http://localhost:4200
+npm run build    # prerendered site in docs/browser
+npm test         # unit tests (Vitest)
+npm run deploy   # build and push docs/browser to gh-pages
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

@@ -1,129 +1,181 @@
-<main class="page-shell tau-emotion-page">
-  <nav class="topbar">
-    <a class="wordmark" href="/">{{ author }}</a>
-    <div class="topbar-links">
-      <a href="/">Portfolio</a>
-      <a href="/#/tau-emotion">τ-emotion</a>
-    </div>
-  </nav>
+<nav class="topbar" aria-label="Site">
+  <a class="back" routerLink="/">← Rishitosh Kumar Singh</a>
+  <a class="crumb" routerLink="/" fragment="projects">All projects</a>
+  <app-theme-toggle />
+</nav>
 
-  <section class="hero-panel tau-hero">
-    <div class="hero-copy">
-      <p class="eyebrow">Research Paper</p>
-      <h1>{{ title }}</h1>
-      <p class="hero-role">{{ venue }} · {{ year }}</p>
-      <p class="hero-intro">{{ summary }}</p>
+<main class="page">
+  <header class="hero">
+    <p class="eyebrow">Case study · NeurIPS 2026 Workshop (UserSim) · arXiv 2610.19560</p>
+    <h1>{{ title }}</h1>
+    <p class="authors">
+      @for (author of authors; track author.name) {
+        <span [class.me]="author.me">{{ author.name }}<sup>{{ author.mark }}</sup></span>
+      }
+    </p>
+    <p class="fine">* equal contribution · † corresponding author · Arizona State University</p>
+    <p class="lede">
+      Agent benchmarks assume a calm, cooperative user. Real customers are angry, anxious or in a hurry.
+      τ-Emotion-Bench keeps the task fixed and changes only the user's emotion, and lets the user walk
+      away if the agent handles the conversation badly.
+    </p>
+    <p class="links">
+      @for (link of links; track link.href) {
+        <a [href]="link.href" target="_blank" rel="noreferrer">{{ link.label }}</a>
+      }
+    </p>
+  </header>
 
-      <div class="hero-actions">
-        <a class="button button-primary" [href]="pdfLink" target="_blank" rel="noreferrer">
-          <span class="button-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.22 1.84 1.22 1.08 1.82 2.82 1.3 3.5 1 .11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.32-5.47-5.87 0-1.3.47-2.36 1.23-3.2-.12-.3-.53-1.5.12-3.12 0 0 1-.32 3.3 1.22a11.6 11.6 0 0 1 6 0c2.3-1.54 3.3-1.22 3.3-1.22.65 1.62.24 2.82.12 3.12.77.84 1.23 1.9 1.23 3.2 0 4.56-2.8 5.57-5.48 5.86.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"/>
-            </svg>
-          </span>
-          <span>View Repository</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="facts-grid">
+  <ul class="stats">
     @for (stat of statistics; track stat.label) {
-      <article class="fact-card">
-        <p class="fact-value">{{ stat.value }}</p>
-        <p class="fact-label">{{ stat.label }}</p>
-      </article>
+      <li>
+        <span class="s-value">{{ stat.value }}</span>
+        <span class="s-label">{{ stat.label }}</span>
+      </li>
     }
+  </ul>
+
+  <section>
+    <h2>Headline result</h2>
+    <p class="lead">
+      With emotional users, the best frontier agent reaches only <strong>55.9%</strong> Avg&#64;3, and no
+      model passes more than <strong>32.2%</strong> of tasks in all three trials.
+    </p>
+    <div class="panel">
+      <app-leaderboard />
+    </div>
   </section>
 
-  <section class="content-grid">
-    <!-- Domains Section -->
-    <article class="panel panel-wide">
-      <div class="section-heading">
-        <p class="eyebrow">Domains</p>
-        <h2>Four customer-service scenarios</h2>
-      </div>
-      <div class="domain-grid">
-        @for (domain of domains; track domain) {
-          <div class="domain-item">{{ domain }}</div>
-        }
-      </div>
-    </article>
-
-    <!-- Pipeline Section -->
-    <article class="panel panel-wide">
-      <div class="section-heading">
-        <p class="eyebrow">Methodology</p>
-        <h2>{{ pipelineSection.title }}</h2>
-      </div>
-      <p>{{ pipelineSection.description }}</p>
-    </article>
-
-    <!-- Full-width pipeline diagram -->
-    <article class="panel panel-wide tau-image-full">
-      <figure class="tau-figure-full">
-        <img [src]="figures.pipeline.src" [alt]="figures.pipeline.alt" />
-        <figcaption>{{ figures.pipeline.alt }}</figcaption>
-      </figure>
-    </article>
-
-    <!-- Tool Graph -->
-    <article class="panel panel-wide tau-image-full">
-      <figure class="tau-figure-full">
-        <img [src]="figures.graphs[0].src" [alt]="figures.graphs[0].alt" />
-        <figcaption>{{ figures.graphs[0].alt }}</figcaption>
-      </figure>
-    </article>
-
-    <!-- Emotion Section -->
-    <article class="panel panel-wide">
-      <div class="section-heading">
-        <p class="eyebrow">Emotional Context</p>
-        <h2>{{ emotionSection.title }}</h2>
-      </div>
-      <p>{{ emotionSection.description }}</p>
-    </article>
-
-    <!-- Emotion visualizations in grid -->
-    <article class="panel panel-wide">
-      <div class="tau-image-grid">
-        @for (fig of figures.emotion; track fig.src) {
-          <figure class="tau-figure-grid-item">
-            <img [src]="fig.src" [alt]="fig.alt" />
-            <figcaption>{{ fig.alt }}</figcaption>
-          </figure>
-        }
-      </div>
-    </article>
-
-    <!-- Evaluation Section -->
-    <article class="panel panel-wide">
-      <div class="section-heading">
-        <p class="eyebrow">Results</p>
-        <h2>{{ evaluationSection.title }}</h2>
-      </div>
-      <p>{{ evaluationSection.description }}</p>
-    </article>
-
-    <!-- Full-width results visualization -->
-    <article class="panel panel-wide tau-image-full">
-      <figure class="tau-figure-full">
-        <img [src]="figures.results[0].src" [alt]="figures.results[0].alt" />
-        <figcaption>{{ figures.results[0].alt }}</figcaption>
-      </figure>
-    </article>
-
-    <!-- Contributions -->
-    <article class="panel panel-wide">
-      <div class="section-heading">
-        <p class="eyebrow">Contributions</p>
-        <h2>What this work enables</h2>
-      </div>
-      <ul class="bullet-list">
-        @for (contrib of keyContributions; track contrib) {
-          <li>{{ contrib }}</li>
-        }
-      </ul>
-    </article>
+  <section>
+    <h2>How the benchmark is built</h2>
+    <p class="lead">
+      Tracer is an automated pipeline that builds policy-valid, verified tasks, then reuses the same
+      harness to collect training trajectories.
+    </p>
+    <ol class="stages">
+      @for (stage of stages; track stage.name; let i = $index) {
+        <li>
+          <span class="n">{{ i + 1 }}</span>
+          <strong>{{ stage.name }}</strong>
+          <span>{{ stage.text }}</span>
+        </li>
+      }
+    </ol>
+    <figure>
+      <img
+        src="/images/tau-emotion/tracer_pipeline.webp"
+        alt="Overview of τ-Emotion-Bench and the Tracer data-generation pipeline"
+        width="2000"
+        height="646"
+        loading="lazy"
+      />
+      <figcaption>Overview of τ-Emotion-Bench and the Tracer pipeline (Figure 2 of the paper).</figcaption>
+    </figure>
+    <p class="emotions">
+      Emotions follow Ekman's Atlas of Emotions, crossed with politeness, urgency and trust:
+      @for (emotion of emotions; track emotion) {
+        <span>{{ emotion }}</span>
+      }
+    </p>
   </section>
+
+  <section>
+    <h2>Ten domains, 173 tools</h2>
+    <ul class="domains">
+      @for (d of domains; track d.name) {
+        <li>
+          <span class="d-name">{{ d.name }}</span>
+          <span class="d-bar" [title]="d.read + ' read tools, ' + d.write + ' write tools'">
+            <i class="read" [style.width.%]="(d.read / maxTools) * 100"></i>
+            <i class="write" [style.width.%]="(d.write / maxTools) * 100"></i>
+            <b>{{ d.read }} + {{ d.write }}</b>
+          </span>
+          <span class="d-tasks">{{ d.tasks }} tasks</span>
+        </li>
+      }
+    </ul>
+    <p class="key">
+      <span><i class="sw read"></i>read tools</span>
+      <span><i class="sw write"></i>write tools</span>
+    </p>
+  </section>
+
+  <section>
+    <h2>Consistency is the hard part</h2>
+    <p class="lead">
+      Share of tasks solved in all three trials (Pass^3, %), by domain. Every model swings widely:
+      strong in School or Retail, far weaker in Travel and Movie.
+    </p>
+    <div class="heat-scroll">
+      <table class="heat">
+        <thead>
+          <tr>
+            <th scope="col">Agent</th>
+            @for (domain of heatDomains; track domain) {
+              <th scope="col">{{ domain }}</th>
+            }
+            <th scope="col">Avg.</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of heat; track row.model) {
+            <tr [class.ours]="row.ours">
+              <th scope="row">{{ row.model }}</th>
+              @for (cell of row.cells; track $index) {
+                <td [style.background]="shade(cell)" [class.strong]="cell >= 34">{{ cell.toFixed(0) }}</td>
+              }
+              <td class="avg">{{ row.avg.toFixed(1) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Qwen3-235B-A22B-Instruct as the simulated user. Tracer-High-8B is our fine-tune of Qwen3-8B.</p>
+  </section>
+
+  <section>
+    <h2>Training with Tracer</h2>
+    <ul class="take">
+      <li>
+        <strong>Narrows the gap.</strong> Tracer-High-8B reaches 38.1% Avg&#64;3, above MiniMax-M3 (37.0%)
+        and Qwen3-235B-A22B-Thinking (36.0%).
+      </li>
+      <li>
+        <strong>Generalizes.</strong> Tracer-Low, trained on four domains only, has the best out-of-domain
+        Pass^3 at every scale, against methods trained on up to 91K trajectories.
+      </li>
+      <li>
+        <strong>Transfers.</strong> Gains carry over to τ-Bench and τ-Trait, which use different tasks and
+        user simulators.
+      </li>
+    </ul>
+    <figure>
+      <img
+        src="/images/tau-emotion/tau_bench.webp"
+        alt="Grouped bars of pass^1, pass^2 and pass^3 for Qwen3 base, Tracer-Low and Tracer-High at 1.7B, 4B and 8B on τ-Bench Airline, τ-Bench Retail, τ-Trait Telecom and τ-Trait Telehealth"
+        width="1676"
+        height="448"
+        loading="lazy"
+      />
+      <figcaption>Qwen3 base vs. Tracer-Low and Tracer-High on τ-Bench and τ-Trait (Pass^1 to Pass^3).</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Key findings</h2>
+    <div class="findings">
+      @for (finding of findings; track finding.title) {
+        <article [class.wide]="finding.wide">
+          <h3>{{ finding.title }}</h3>
+          <p>{{ finding.text }}</p>
+          <img [src]="finding.src" [alt]="finding.alt" loading="lazy" />
+        </article>
+      }
+    </div>
+  </section>
+
+  <footer>
+    <a routerLink="/" fragment="projects">← Back to all projects</a>
+    <a href="https://tau-emotion-bench.github.io/" target="_blank" rel="noreferrer">Full project site ↗</a>
+  </footer>
 </main>

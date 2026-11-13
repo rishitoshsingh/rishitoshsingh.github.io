@@ -16,33 +16,34 @@
       "architect": {
         "build": {
           "builder": "@angular/build:application",
-            "options": {
-              "outputPath": "docs",
-              "browser": "src/main.ts",
-              "tsConfig": "tsconfig.app.json",
-              "assets": [
-                {
-                  "glob": "**/*",
-                  "input": "public"
-                }
-              ],
-              "styles": [
-                "src/styles.css"
-              ],
-              "outputMode": "static"
-            },
+          "options": {
+            "outputPath": "docs",
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.css"
+            ],
+            "outputMode": "static",
+            "server": "src/main.server.ts"
+          },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
+                  "maximumWarning": "700kB",
                   "maximumError": "1MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "8kB",
-                  "maximumError": "12kB"
+                  "maximumWarning": "16kB",
+                  "maximumError": "24kB"
                 }
               ],
               "outputHashing": "all"

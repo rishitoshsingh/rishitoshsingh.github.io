@@ -41,6 +41,8 @@ const SQUASH_MS = 420;
 const DIZZY_AFTER = 4;
 const DIZZY_WINDOW = 1600;
 const DIZZY_END = 1100;
+const BLINK_EVERY = 4200;
+const BLINK_MS = 170;
 
 const SQUASH: Keyframe[] = [
   { transform: 'scale(1, 1)', easing: 'ease-in' },
@@ -128,6 +130,15 @@ export class MascotComponent {
 
     // Browser-only: skipped during SSR.
     afterNextRender(() => {
+      // Blink now and then so the mascot is alive on touch screens too.
+      const idle = window.setInterval(() => {
+        if (!this.reaction() && !document.hidden) {
+          this.reaction.set('blink');
+          this.timers.push(window.setTimeout(() => this.reaction.set(null), BLINK_MS));
+        }
+      }, BLINK_EVERY);
+      destroyRef.onDestroy(() => clearInterval(idle));
+
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
         return;
       }

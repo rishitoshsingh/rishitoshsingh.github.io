@@ -1,9 +1,14 @@
-<main class="page">
-  <button class="theme-toggle" type="button" (click)="toggleTheme()" aria-label="Toggle dark mode">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2v16a8 8 0 0 1 0-16Z" />
-    </svg>
-  </button>
+<nav class="topbar" aria-label="Sections">
+  <a class="brand" routerLink="/" fragment="top">RKS</a>
+  <div class="jump">
+    @for (s of sections; track s.id) {
+      <a routerLink="/" [fragment]="s.id">{{ s.label }}</a>
+    }
+  </div>
+  <app-theme-toggle />
+</nav>
+
+<main class="page" id="top">
   <header class="intro">
     <app-mascot
       class="mascot"
@@ -13,21 +18,40 @@
       [size]="220"
     />
     <div>
-    <h1>{{ name }}</h1>
-    <p class="tagline">{{ tagline }}</p>
-    <p class="meta">California · AWS Certified</p>
-    <nav class="links">
-      @for (link of links; track link.label) {
-        <a [href]="link.href" target="_blank" rel="noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" [attr.d]="link.icon" /></svg>
-          {{ link.label }}
-        </a>
-      }
-    </nav>
+      <h1>{{ name }}</h1>
+      <p class="tagline">{{ tagline }}</p>
+      <p class="meta">
+        <span>MS Computer Science, Arizona State University ’26</span>
+        <span>California</span>
+        <span>AWS Certified</span>
+      </p>
+      <nav class="links" aria-label="Contact">
+        @for (link of links; track link.label) {
+          <a [href]="link.href" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" [attr.d]="link.icon" /></svg>
+            {{ link.label }}
+          </a>
+        }
+      </nav>
     </div>
   </header>
 
-  <section>
+  <ul class="glance" aria-label="At a glance">
+    @for (fact of glance; track fact.label) {
+      <li>
+        <span class="g-value">{{ fact.value }}</span>
+        <span class="g-label">{{ fact.label }}</span>
+        <span class="g-detail">{{ fact.detail }}</span>
+      </li>
+    }
+  </ul>
+
+  <section id="path">
+    <h2>Ten years at a glance</h2>
+    <app-career-path />
+  </section>
+
+  <section id="experience">
     <h2>Experience</h2>
     <ol class="timeline">
       @for (job of experience; track job.org) {
@@ -48,72 +72,124 @@
             </div>
             <h3>{{ job.role }}</h3>
             <p class="org">{{ job.org }}</p>
+            <ul class="metrics">
+              @for (metric of job.metrics; track metric.label) {
+                <li>
+                  <span class="m-value">{{ metric.value }}</span>
+                  <span class="m-label">{{ metric.label }}</span>
+                </li>
+              }
+            </ul>
             <div class="t-stats">
               @for (stat of job.stats; track stat) {
                 <span>{{ stat }}</span>
               }
             </div>
-            <ul>
-              @for (point of job.points; track point) {
-                <li>{{ point }}</li>
-              }
-            </ul>
+            <details>
+              <summary>What I did</summary>
+              <ul>
+                @for (point of job.points; track point) {
+                  <li>{{ point }}</li>
+                }
+              </ul>
+            </details>
           </article>
         </li>
       }
     </ol>
   </section>
 
-  <section>
+  <section id="projects">
     <h2>Projects</h2>
-    @for (project of projects; track project.name) {
-      <article class="item project">
-        <a class="shot" [href]="project.links[0].href" target="_blank" rel="noreferrer">
-          <img [src]="project.image.src" [alt]="project.image.alt" loading="lazy" />
-        </a>
-        <div>
-          <div class="row">
+    @for (project of projects; track project.id) {
+      <article class="project" [id]="project.id">
+        <header class="p-head">
+          <div>
+            <p class="p-kind">{{ project.kind }}</p>
             <h3>{{ project.name }}</h3>
-            <span class="when">
-              @for (link of project.links; track link.href) {
-                <a [href]="link.href" target="_blank" rel="noreferrer">{{ link.label }}</a>
-              }
-            </span>
           </div>
-          <p>{{ project.what }}</p>
-          <p class="stack">{{ project.stack.join(' · ') }}</p>
+          <p class="p-links">
+            @if (project.caseStudy) {
+              <a class="primary" [routerLink]="project.caseStudy">Case study →</a>
+            }
+            @for (link of project.links; track link.href) {
+              <a [href]="link.href" target="_blank" rel="noreferrer">{{ link.label }}</a>
+            }
+          </p>
+        </header>
+        <p class="p-what">{{ project.what }}</p>
+
+        <ol class="flow" aria-label="How it works">
+          @for (step of project.flow; track step) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+
+        <div class="live">
+          <p class="live-title">{{ project.liveTitle }}</p>
+          @switch (project.id) {
+            @case ('tau-emotion') {
+              <app-leaderboard />
+            }
+            @case ('suntransit') {
+              <app-live-transit />
+            }
+            @case ('richie') {
+              <app-richie-chat />
+            }
+          }
         </div>
+
+        <p class="stack">
+          @for (tech of project.stack; track tech) {
+            <span>{{ tech }}</span>
+          }
+        </p>
       </article>
     }
   </section>
 
-  <section>
+  <section id="publications">
     <h2>Publications</h2>
     <ul class="pubs">
       @for (paper of publications; track paper.title) {
         <li>
-          @if (paper.href) {
+          <span class="pub-year">{{ paper.year }}</span>
+          <div>
             <a [href]="paper.href" target="_blank" rel="noreferrer">{{ paper.title }}</a>
-          } @else {
-            {{ paper.title }}
-          }
-          <span class="org">{{ paper.venue }}</span>
+            <p class="pub-meta">
+              <img [src]="paper.logo" alt="" loading="lazy" />
+              <span class="venue">{{ paper.venue }}</span>
+              @if (paper.role) {
+                <span class="role">{{ paper.role }}</span>
+              }
+            </p>
+          </div>
         </li>
       }
     </ul>
   </section>
 
-  <section>
+  <section id="skills">
     <h2>Skills</h2>
     <dl class="skills">
       @for (group of skills; track group.label) {
         <dt>{{ group.label }}</dt>
-        <dd>{{ group.items }}</dd>
+        <dd>
+          @for (item of group.items; track item) {
+            <span class="chip">
+              @if (skillLogos[item]; as logo) {
+                <img [src]="logo" alt="" loading="lazy" />
+              }
+              {{ item }}
+            </span>
+          }
+        </dd>
       }
     </dl>
   </section>
 
-  <section>
+  <section id="education">
     <h2>Education</h2>
     @for (item of education; track item.school) {
       <div class="row edu">
@@ -124,6 +200,7 @@
   </section>
 
   <footer>
-    <a [href]="'mailto:' + email">{{ email }}</a>
+    <p class="cta">Want to talk about ML systems or agent evaluation?</p>
+    <a class="mail" [href]="'mailto:' + email">{{ email }}</a>
   </footer>
 </main>
