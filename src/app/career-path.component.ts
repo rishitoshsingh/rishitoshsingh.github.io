@@ -21,7 +21,7 @@ const PAPERS = [
   { year: at(2023, 1), title: 'Quaternionic neuron model · Complex & Intelligent Systems 2023' },
   { year: at(2026, 3), title: 'VLMs and player engagement · EMNLP 2026' },
   { year: at(2026, 8), title: 'CAST · EMNLP 2026' },
-  { year: at(2026, 10), title: 'τ-Emotion-Bench · NeurIPS 2026 Workshop' },
+  { year: at(2026, 12), title: 'τ-Emotion-Bench · ICLR 2027' },
 ];
 
 const pct = (year: number) => ((year - START) / (END - START)) * 100;

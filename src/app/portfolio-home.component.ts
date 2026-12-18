@@ -39,7 +39,7 @@ export class PortfolioHomeComponent {
   ];
 
   protected readonly glance = [
-    { value: '5', label: 'research papers', detail: 'EMNLP 2026 ×2, a NeurIPS 2026 workshop, 2 journals' },
+    { value: '5', label: 'research papers', detail: 'EMNLP 2026 ×2, ICLR 2027, 2 journals' },
     { value: '3+ yrs', label: 'shipping ML in industry', detail: 'Tiger Analytics and Techlearn, 2020 – 2023' },
     { value: '580', label: 'agent tasks in my benchmark', detail: 'τ-Emotion-Bench: 10 domains, 594 emotion conditions' },
     { value: '39%', label: 'lower ETA error', detail: 'SunTransit model vs a lookup-table baseline' }
@@ -59,7 +59,7 @@ export class PortfolioHomeComponent {
       when: 'Feb 2025 – Present',
       logo: '/logos/asu-logo.png',
       current: true,
-      stats: ['LLM Agent Benchmark', 'VLM Research', 'EMNLP 2026', 'NeurIPS 2026 Workshop'],
+      stats: ['LLM Agent Benchmark', 'VLM Research', 'EMNLP 2026', 'ICLR 2027'],
       metrics: [{ value: '580', label: 'verified agent tasks built' }, { value: '+19.7 pts', label: 'best Avg@3 gain from Tracer fine-tuning' }, { value: '+18 pp', label: 'VLM accuracy from few-shot retrieval' }],
       points: [
         'Built Tracer, the agentic data generator behind τ-Emotion-Bench: 580 verified tool-calling tasks across 10 domains with emotional simulated users. The best frontier agent reaches only 55.9% Avg@3; fine-tuning Qwen3 on 1,958 Tracer trajectories adds 13.8–19.7 points.',
@@ -148,8 +148,8 @@ export class PortfolioHomeComponent {
   protected readonly publications = [
     {
       title: 'τ-Emotion-Bench: Exposing the Interaction Fragility of LLM Agents through Real-World User Emotions',
-      venue: 'NeurIPS 2026 Workshop (UserSim)',
-      year: '2026',
+      venue: 'ICLR 2027',
+      year: '2027',
       role: 'Co-first author',
       logo: '/logos/arxiv-logo.png',
       href: 'https://arxiv.org/abs/2610.19560'
